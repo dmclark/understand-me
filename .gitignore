@@ -1,9 +1,8 @@
-# Agent scratch and generated portal metadata, not shared .amp configuration.
-/.amp/in/
-/.amp/portals/
-
-# Local environment files; examples must contain placeholders only.
+.amp/
 .env
 .env.*
 !.env.example
-!.env.*.example
+node_modules/
+.DS_Store
+Thumbs.db
+*.auth-state.json

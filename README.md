@@ -1,43 +1,62 @@
 # Understand Me
 
-Understand Me explores whether talking through a draft can make writing easier while keeping the writer’s meaning and voice.
+A browser prototype exploring how dictation, conversational repair, and separately confirmed text lessons could make writing easier while preserving meaning and voice.
 
-## How this grows out of Sayloom
+**This is a simulated interaction prototype, not a speech-recognition service.** All recognition, editing, and spoken replies are scripted. It does not evaluate recognition or language-model quality, and it is not a production application. There is no hosted live service.
 
-Our work on [Sayloom](https://github.com/dmclark/sayloom) has focused on helping the writer review and repair text from Voiceitt before using it elsewhere. Sayloom receives Voiceitt’s finished text, without the original speech. AI is already part of that work, with a focus on recovering intended words while keeping changes small and uncertain interpretations open to review.
+## Watch the demonstration
 
-After substantial work on Sayloom, the owner still found the effort of getting accurate, grammatical writing unsatisfactory. That prompted a broader question: could talking through the wording get us to the intended result with less manual editing?
+The 33-second silent walkthrough shows a proposed draft being accepted, a misheard correction repaired by spelling, undo, and a misheard “no” that leaves a lesson unsaved. All text and interactions are fictional and scripted; no microphone or live AI is involved.
 
-Understand Me explores that possibility. The writer could dictate, explain a misunderstanding, and discuss a revision with an editor that helps turn the intended meaning into readable sentences. A more accurate first transcript would be welcome, but the exploration does not depend on matching Voiceitt’s recognition first. What matters is the effort needed to reach writing the owner is happy to use.
+https://github.com/user-attachments/assets/2bc21d0e-80e4-4ed6-8bc5-4dbd1e7b978e
 
-We carry forward Sayloom’s emphasis on the writer’s authority, reviewable changes, and explicit permission before remembering a correction. Understand Me is a separate project, not a Sayloom integration or a decision to replace it. Its design does not assume Sayloom’s interface, delivery scripts, or access to saved corrections and private history.
+## Open the prototype
 
-## Why explore Scribe?
+Download this repository using GitHub's **Code → Download ZIP**, extract it, and open `index.html` in a modern browser. Alternatively, clone the repository and open the same file. No installation, build, server, account, or API key is required; the file includes all styles, scripts, and sample content and can run offline.
 
-ElevenLabs Scribe would turn speech into text, including corrections and discussion. It is the sole speech recognizer in this exploration; GPT-Live is excluded.
+Start with **Shape a draft**, then try **Repair a misunderstanding** and **Confirm a lesson**. Each guided example starts fresh. Use **Reset demo** to clear the current session.
 
-Using Scribe lets us explore a different recognition path alongside conversational editing, rather than only repairing Voiceitt’s finished text. Its support for supplying important words, such as project names, may help with familiar terms. That gives us something concrete to try, without assuming it understands everything the writer means.
+The interface adapts to narrow screens. Keyboard users can tab between controls and activate buttons with Enter or Space. If the browser denies clipboard access, **Copy draft** shows selectable text for manual copying.
 
-A separate conversational editor would work with the whole draft and the discussion around it. Its job is to propose readable wording, preserve meaning, and ask when something is unclear. Scribe’s optional wording edits would start switched off so those decisions have one clear owner.
+## Explore the loop
 
-This is a choice to explore, not evidence that Scribe is better than other recognizers. Supplying important words or remembering writing preferences does not establish that it adapts to your voice or will improve on unfamiliar language.
+- **Shape a draft:** simulate a spoken note, accept or discard the proposed wording, and switch to Discuss to correct it.
+- **Repair a misunderstanding:** simulate a correction that is itself misheard, spell it out, review the change, and undo it.
+- **Confirm a lesson:** propose the sample naming lesson, simulate a spoken confirmation or a misheard rejection, and save or reject it with a separate action. Inspect and remove saved lessons, then simulate another note to compare the result.
+- Type exact replacement wording as a fallback. Copy exports only the accepted draft.
 
-## What using it would look like
+Each guided example resets the demo. All state, including explicitly saved demo lessons, lives only in memory and disappears on reset or reload. Only the sample naming lesson affects the scripted next note; custom lessons can be inspected and removed but are not interpreted.
 
-Start with one short, real writing task. Dictate a passage, then switch explicitly to discussion when you want to explain or change something. The editor would propose a revision and give brief spoken replies, with changed wording read aloud on request. If your intent is unclear, it should ask rather than quietly decide for you.
+## The design keeps editing separate from learning
 
-You could accept a revision, undo it, or clarify again. If speech keeps getting a correction wrong, you could type it or stop with the last accepted draft. The draft would stay in a temporary workspace until you choose to copy it elsewhere; nothing would be sent to another application automatically.
+Dictate adds content; Discuss repairs or questions it. Proposed wording does not replace the accepted draft until the user accepts it. A misunderstood correction prompts clarification, and typed replacement wording provides a fallback. Copy exports only accepted text, never a pending proposal or lesson.
 
-A correction would apply only to the current session. If you wanted a lesson to carry into later sessions, you would review its exact wording and use a separate **Save this lesson** action. Spoken agreement alone would not save it, because the recognizer could mishear that too. Saved lessons would be visible and removable.
+A draft correction does not authorize lasting learning. Proposed lessons show their exact wording and scope. Neither a simulated spoken confirmation nor a misheard rejection saves a lesson; only the separate **Save this lesson** action does. Saved demo lessons can be inspected and removed. They remain session-only, so this prototype does not demonstrate cross-session learning.
 
-## What we hope to learn
+ElevenLabs Scribe is the intended sole recognizer for a future live exploration, with a separate conversational text model and speech output. None is connected here, and GPT-Live is excluded. The text-model and speech-output providers remain undecided. Improved recognition of unfamiliar language is a goal, not an established capability; this prototype demonstrates no acoustic adaptation.
 
-Ordinary use should help answer a few practical questions: Does the draft sound like you? Does talking through a misunderstanding help? Is the result worth the effort of dictating, checking, and correcting it?
+## Privacy and limitations
 
-There is no benchmark or scripted repetition planned. Improvement on unfamiliar language remains a question, not a promised result. The experience of a real writing task would help us decide whether to continue, change the approach, or stop.
+The application makes no network requests and uses no microphone, audio playback or recording, telemetry, cookies, browser storage, or backend. Drafts and demo lessons stay in the page's memory and disappear on reset, reload, or close. Copying a draft explicitly places accepted text on the system clipboard; the manual-copy fallback does so only when the user copies it.
 
-## Where the project stands
+The sample content is fictional. Use sample text when reporting problems; do not submit personal transcripts, credentials, or sensitive writing in issues or pull requests. A future live service would require a separate review of provider data handling, retention, costs, and access controls.
 
-This repository contains documentation only. The [approved design](https://ampcode.com/artifacts/scribe-exploration-brief-133f88ff-156a-4f3b-a3fc-9e38eaade815?version=1) describes the proposed experience in more detail; implementation and live use still need separate approval, including providers, costs, microphone access, and data handling. Recording and retained audio remain excluded.
+## Contributing to this prototype
 
-There is nothing to install or run yet. Web versus native and the providers for conversational editing and spoken replies remain undecided. Project working guidance lives in [AGENTS.md](AGENTS.md).
+The application is one file: `index.html`. Edit it and reopen or reload it in a browser. There are no dependencies or build steps. Keep recognition and speech output simulated; real provider integration and hosting are outside the current scope.
+
+Before proposing a change, try the affected guided examples and check:
+
+- Accepted text stays unchanged until a proposal is accepted; discard and undo work.
+- A misheard correction can be repaired without saving a lesson.
+- Spoken replies cannot save lessons; explicit save and removal work, and reload clears them.
+- Typed text is displayed literally, and copying excludes pending proposals.
+- The layout remains usable at desktop and narrow widths, including keyboard operation.
+
+Include reproduction steps and the expected behavior in a GitHub issue or pull request. Screenshots may help, but use fictional content. Do not commit `.amp/`, `.env` files, credentials, or browser session files.
+
+## License and publication status
+
+No open-source license has been selected yet. Public repository visibility alone does not grant an open-source license to reuse or redistribute the code. Licensing must be settled before presenting this as an open-source release.
+
+This preparation does not enable GitHub Pages, add deployment workflows, or connect providers. Publishing changes and deploying a public demo are separate actions.

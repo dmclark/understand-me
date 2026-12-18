@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Understand Me · Simulated prototype</title>
+<style>
+:root{color-scheme:light;--ink:#263d34;--muted:#65736a;--paper:#faf9f5;--line:#dddeda;--green:#2f5e49;--soft:#eaf0e9;--amber:#856038}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}button,textarea,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:10px 16px;text-align:left}button:hover:not(:disabled){border-color:var(--green);background:#f0f4ee}button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #9eaf78;outline-offset:3px}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--green);border-color:var(--green);color:white}button.primary:hover:not(:disabled){background:#244c39}button.small{padding:6px 11px;font-size:13px}header{padding:23px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{display:flex;align-items:center;gap:13px;font-weight:650;font-size:18px;letter-spacing:-.5px}.mark{background:var(--green);color:#fff;width:35px;height:35px;border-radius:50% 50% 50% 6px;display:grid;place-items:center;font:italic 23px Georgia,serif}.badge{font-size:12px;border:1px solid #c5d3c3;background:var(--soft);border-radius:30px;padding:6px 12px;white-space:nowrap}.wrap{max-width:1240px;margin:auto;padding:36px 5% 22px}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:700;color:var(--muted)}h1{font:normal 42px/1.15 Georgia,serif;letter-spacing:-1.3px;margin:8px 0 12px}h2{font-size:17px;margin:0}h3{font-size:14px;margin:0 0 8px}p{margin:0 0 12px}.intro{max-width:710px;color:var(--muted)}.scenarios{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}.scenarios button[aria-pressed=true]{background:var(--soft);border-color:var(--green)}.scenario-number{color:var(--muted);margin-right:8px;font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.cardhead{padding:17px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.body{padding:22px}.draft{font:25px/1.55 Georgia,serif;min-height:190px;white-space:pre-wrap;overflow-wrap:anywhere}.empty{color:#899187;font-style:italic}.meta{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.toolbar{border-top:1px solid var(--line);padding:15px 22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.revision{background:#f6f4ed;border:1px solid #e6e0d1;border-radius:8px;padding:16px;margin-top:18px}.revision p{font:20px/1.5 Georgia,serif;white-space:pre-wrap}.revision .eyebrow{color:var(--amber);margin-bottom:8px}.transcript{margin-top:19px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.transcript p{white-space:pre-wrap;margin-top:6px;overflow-wrap:anywhere}.modes{display:flex;background:#f1f2ee;border-radius:8px;padding:4px;margin-bottom:20px}.modes button{flex:1;text-align:center;border-color:transparent;background:transparent;padding:8px}.modes button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #263d3414}.reply{border-left:3px solid #a9bba1;padding:1px 0 1px 16px;margin:0 0 20px;min-height:90px}.reply p{margin:6px 0 0}.actions{display:grid;gap:8px}.actions button{width:100%;font-size:14px}.actions .quote{display:block;font-size:12px;color:var(--muted);margin-top:3px}.lesson{background:var(--soft);border-radius:8px;padding:17px;margin-top:20px}.lesson p{font-size:14px}.lesson input{width:100%;padding:9px;border:1px solid #acbda7;border-radius:5px;background:white;margin:6px 0 12px;color:var(--ink)}label{display:block;font-size:13px;font-weight:600}textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;color:var(--ink);min-height:95px;resize:vertical;margin:8px 0}details{margin-top:18px;font-size:13px}summary{cursor:pointer;color:var(--muted)}.lessons{margin-top:22px}.saved-item{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;gap:16px;justify-content:space-between;align-items:center}.saved-item:last-child{border-bottom:0}.saved-item p{margin:3px 0 0;font-size:14px}.guide{background:#eef0e8;padding:14px 18px;border-radius:8px;margin-bottom:20px;font-size:13px}.guide strong{display:block;margin-bottom:2px}#notice{min-height:24px;color:var(--green);font-size:13px;margin:16px 0 0}footer{display:flex;gap:14px;justify-content:space-between;align-items:center;padding-top:25px;color:var(--muted);font-size:12px}footer p{max-width:690px;margin:0}[hidden]{display:none!important}.inspect{padding:16px;background:#f0f1ed;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}.inspect span{display:block;font-weight:600;color:var(--ink)}@media(max-width:760px){header{padding:18px 6%}.wrap{padding:26px 6%}h1{font-size:35px}.grid{grid-template-columns:1fr}.draft{min-height:120px;font-size:23px}.scenarios{gap:6px}.scenarios button{padding:9px 11px;font-size:13px}.cardhead,.body,.toolbar{padding-left:17px;padding-right:17px}footer{align-items:start}.badge{font-size:10px}.saved-item{align-items:start}}
+@media(max-width:760px){header{flex-wrap:wrap}.cardhead{flex-wrap:wrap}.card{min-width:0}.lesson input{min-width:0}.saved-item p{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">u</span>Understand Me</div><span class="badge">SIMULATED PROTOTYPE · NO MICROPHONE</span></header>
+<main class="wrap">
+<div class="eyebrow">Your words, with a little room to repair</div>
+<h1>Keep the meaning. Find the words.</h1>
+<p class="intro">Explore how dictation, conversation, and separately confirmed lessons could work together. Does this loop help you stay in control of what you mean?</p>
+<nav class="scenarios" aria-label="Guided examples">
+<button data-scenario="write" aria-pressed="true"><span class="scenario-number">01</span>Shape a draft</button>
+<button data-scenario="repair" aria-pressed="false"><span class="scenario-number">02</span>Repair a misunderstanding</button>
+<button data-scenario="learn" aria-pressed="false"><span class="scenario-number">03</span>Confirm a lesson</button>
+</nav>
+<div class="guide"><strong id="guide-title"></strong><span id="guide-text"></span> Each example starts fresh, including its demo lessons.</div>
+<div class="grid">
+<section class="card" aria-labelledby="draft-heading">
+<div class="cardhead"><h2 id="draft-heading">Your draft</h2><span class="meta" id="draft-state">Not started</span></div>
+<div class="body">
+<div id="draft" class="draft empty">A thought starts here.</div>
+<div id="proposal" class="revision" hidden><div class="eyebrow">Proposed wording · not accepted yet</div><p id="proposed-text"></p><div class="row"><button class="primary small" id="accept">Accept wording</button><button class="small" id="discard">Discard proposal</button></div></div>
+<div class="transcript"><div class="eyebrow">Simulated Scribe transcript</div><p id="transcript">No speech captured. Choose a note in the conversation.</p></div>
+</div>
+<div class="toolbar"><div class="row"><button class="small" id="undo" disabled>Undo last edit</button><button class="small" id="read" disabled>Simulate read-back</button></div><button class="small" id="copy" disabled>Copy draft</button></div>
+<div class="body" id="copy-fallback" hidden><label for="copy-text">Clipboard unavailable. Select and copy this draft:</label><textarea id="copy-text" readonly></textarea></div>
+</section>
+<section class="card" aria-labelledby="conversation-heading">
+<div class="cardhead"><h2 id="conversation-heading">A conversation, not a command line</h2><span class="meta">Scripted replies</span></div>
+<div class="body">
+<div class="modes" role="group" aria-label="Input mode"><button id="dictate" aria-pressed="true">Dictate</button><button id="discuss" aria-pressed="false">Discuss</button></div>
+<div class="reply" aria-live="polite"><div class="eyebrow">Assistant · speech shown as text</div><p id="reply"></p></div>
+<div id="dictate-actions" class="actions"><button id="sample">Simulate a spoken note<span class="quote">“hey sam i can meet thursday after lunch does two work”</span></button><button id="next-note" hidden>Simulate another project note<span class="quote">See how a confirmed lesson changes this session’s wording.</span></button></div>
+<div id="discuss-actions" class="actions" hidden>
+<button id="repair">Simulate a correction<span class="quote">“Actually, make that Tuesday, not Thursday.”</span></button>
+<button id="mishear">Simulate a misheard correction<span class="quote">You say “Tuesday.” Scribe returns “Thursday.”</span></button>
+<button id="clarify" hidden>Simulate spelling it out<span class="quote">“T-U-E-S-D-A-Y. Tuesday.”</span></button>
+<button id="offer">Propose a lesson<span class="quote">Keep a draft correction separate from future learning.</span></button>
+</div>
+<div id="lesson-proposal" class="lesson" hidden><div class="eyebrow">Pending lesson · not saved</div><h3>Should this apply next time?</h3><label for="lesson-text">Exact lesson to approve</label><input id="lesson-text" value="In my project notes, use the name “Understand Me.”"><p>Scope: project notes. Demo storage lasts only until reset or reload.</p><div class="row"><button id="say-yes" class="small">Simulate spoken “yes”</button><button id="say-no" class="small">Simulate misheard “no”</button></div><div class="row" style="margin-top:10px"><button id="save" class="primary small">Save this lesson</button><button id="dismiss" class="small">Not now</button></div></div>
+<details><summary>Prefer typing? Propose exact wording</summary><label for="manual">Replacement for the whole draft</label><textarea id="manual" placeholder="Type the wording you want to review. Nothing is sent anywhere."></textarea><button id="manual-propose" class="small">Review typed wording</button></details>
+</div></section>
+</div>
+<section class="card lessons" aria-labelledby="lessons-heading"><div class="cardhead"><h2 id="lessons-heading">Confirmed lessons <span id="lesson-count" class="meta">0</span></h2><span class="meta">This demo session only</span></div><div id="lesson-list"><div class="body meta">No lessons saved. A correction alone never becomes a lesson.</div></div></section>
+<p id="notice" role="status"></p>
+<details><summary>Inspect the demo state</summary><div id="state" class="inspect"></div></details>
+<footer><p>Throwaway interaction prototype. All recognition, editing, and speech output are simulated. No AI, microphone, audio, account, or persistent storage. No acoustic learning is demonstrated.</p><button id="reset" class="small">Reset demo</button></footer>
+</main>
+<script>
+// Pure state transitions. All language examples are scripted, not recognition or AI.
+const initial = () => ({scenario:'write', mode:'dictate', draft:'', history:[], proposal:null, transcript:'', reply:'Try a sample note. I’ll offer readable wording for you to review.', lessons:[], pending:false, misheard:false, nextNote:false, notice:''});
+const sample = 'hey sam i can meet thursday after lunch does two work';
+const polished = 'Hey Sam, I can meet Thursday after lunch. Does two work?';
+const lessonDefault = 'In my project notes, use the name “Understand Me.”';
+function transition(s,a){
+ let n={...s,notice:''};
+ switch(a.type){
+ case 'scenario': n=initial();n.scenario=a.name;if(a.name!=='write'){n.draft=polished;n.transcript=sample;n.mode='discuss';n.reply=a.name==='repair'?'Try a correction, or deliberately mishear it. Your accepted draft stays put until you approve a change.':'A corrected draft is not permission to learn. Propose a lesson, then explore either spoken reply before choosing whether to save.';}return n;
+ case 'mode': n.mode=a.mode;n.reply=a.mode==='dictate'?'Dictate adds content. In this demo, choose a scripted note.':'Discuss changes or questions the draft; it never appends an instruction as content.';break;
+ case 'sample': n.transcript=sample;n.proposal= n.draft ? n.draft+'\n\n'+polished : polished;n.reply='Here’s a grammatical version of the sample. The meaning and casual tone are unchanged. Accept it, or discard it.';break;
+ case 'accept': if(!s.proposal)break;n.history=[...s.history,s.draft];n.draft=s.proposal;n.proposal=null;n.reply='That wording is now your draft. No lesson was saved.';n.notice='Draft accepted. You can undo this edit.';break;
+ case 'discard':n.proposal=null;n.reply='Proposal discarded. Your accepted draft is unchanged.';break;
+ case 'undo':if(!s.history.length)break;n.draft=s.history.at(-1);n.history=s.history.slice(0,-1);n.proposal=null;n.reply='The last accepted edit is undone. Lessons are unchanged.';break;
+ case 'repair':if(!s.draft)break;n.transcript='Actually, make that Tuesday, not Thursday.';if(!s.draft.includes('Thursday')){n.reply='This scripted correction expects “Thursday” in the draft. Use typed wording to repair another phrase, or restart an example.';break;}n.proposal=s.draft.replaceAll('Thursday','Tuesday');n.reply='You mean Tuesday instead of Thursday. Review the change before accepting it. This does not create a lesson.';break;
+ case 'mishear':if(!s.draft)break;n.transcript='Actually, make that Thursday, not Thursday.';n.proposal=null;n.misheard=true;n.reply='I heard “Thursday, not Thursday.” I’m not sure what should change. Your draft is untouched. Could you spell the day, or type the correction?';break;
+ case 'clarify':n.transcript='T-U-E-S-D-A-Y. Tuesday.';n.misheard=false;if(s.draft.includes('Thursday')){n.proposal=s.draft.replaceAll('Thursday','Tuesday');n.reply='Tuesday. Here’s the proposed correction; please check it.';}else n.reply='I heard Tuesday. Use typed wording to show exactly where it belongs.';break;
+ case 'offer':n.pending=true;n.reply='Proposed lesson: '+lessonDefault+' Review its exact wording below. Only “Save this lesson” adds it to the demo’s lesson list.';break;
+ case 'spoken':n.transcript=a.misheard?'Yes. [Simulated error: you actually said “no.”]':'Yes.';n.reply=a.misheard?'The simulated recognizer mistook “no” for “yes.” Nothing was saved. Reject the lesson or edit it; a spoken reply cannot authorize storage.':'I heard “yes.” Nothing was saved. Check the exact lesson and use “Save this lesson” if you want it kept for this demo session.';break;
+ case 'save':if(!s.pending||!a.text.trim())break;n.lessons=s.lessons.includes(a.text.trim())?s.lessons:[...s.lessons,a.text.trim()];n.pending=false;n.reply='Saved for this demo session: '+a.text.trim()+' You can inspect or remove it below.';n.notice='Lesson explicitly saved. It will disappear on reset or reload.';break;
+ case 'dismiss':n.pending=false;n.reply='No lesson saved. The draft is unchanged.';break;
+ case 'remove':n.lessons=s.lessons.filter((_,i)=>i!==a.index);n.reply='Lesson removed. Future demo notes won’t use it; existing draft text is unchanged.';break;
+ case 'next':n.transcript='i want to share understand me with sam';n.proposal=(s.lessons.includes(lessonDefault)?'I want to share Understand Me with Sam.':'I want to share understand me with Sam.');n.nextNote=true;n.reply=s.lessons.includes(lessonDefault)?'The exact sample naming lesson guided this proposed note. This is scripted text memory, not improved recognition.':'No matching sample lesson is saved. This scripted note keeps the recognized project-name casing. Custom lessons are inspectable, but this demo only applies the sample naming lesson.';break;
+ case 'manual':if(!a.text.trim())break;n.proposal=a.text.trim();n.reply='Here is your typed wording for review. No automatic editing or lesson inference took place.';break;
+ case 'read':n.reply='Simulated read-back (no audio): “'+s.draft+'”';break;
+ case 'notice':n.notice=a.text;break;
+ }
+ return n;
+}
+</script>
+<script>
+let state=initial();const $=id=>document.getElementById(id);
+const guides={write:['Start with a thought, then make it yours.','Simulate a note, accept the wording, then switch to Discuss to revise it.'],repair:['What happens when the correction is wrong too?','Simulate a misheard correction, spell it out, and review the change. You can undo an accepted edit.'],learn:['A spoken “yes” must not quietly become memory.','Propose a lesson. Try a misheard “no,” then save or reject it explicitly. Switch to Dictate to try another note.']};
+function dispatch(a){state=transition(state,a);render();}
+function render(){
+ $('guide-title').textContent=guides[state.scenario][0];$('guide-text').textContent=guides[state.scenario][1];
+ document.querySelectorAll('[data-scenario]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scenario===state.scenario));
+ $('draft').textContent=state.draft||'A thought starts here.';$('draft').classList.toggle('empty',!state.draft);
+ $('draft-state').textContent=state.proposal?'Review a proposal':state.draft?'Accepted wording':'Not started';
+ $('proposal').hidden=!state.proposal;$('proposed-text').textContent=state.proposal||'';
+ $('transcript').textContent=state.transcript||'No speech captured. Choose a note in the conversation.';$('reply').textContent=state.reply;
+ ['dictate','discuss'].forEach(m=>$(m).setAttribute('aria-pressed',state.mode===m));
+ $('dictate-actions').hidden=state.mode!=='dictate';$('discuss-actions').hidden=state.mode!=='discuss';
+ $('clarify').hidden=!state.misheard;$('next-note').hidden=state.scenario!=='learn'&&!state.lessons.length;
+ $('repair').disabled=!state.draft;$('mishear').disabled=!state.draft;
+ $('undo').disabled=!state.history.length;['read','copy'].forEach(id=>$(id).disabled=!state.draft);
+ $('lesson-proposal').hidden=!state.pending;$('lesson-count').textContent=state.lessons.length;$('save').disabled=!$('lesson-text').value.trim();
+ $('lesson-list').replaceChildren();
+ if(!state.lessons.length){const empty=document.createElement('div');empty.className='body meta';empty.textContent='No lessons saved. A correction alone never becomes a lesson.';$('lesson-list').append(empty);}
+ state.lessons.forEach((lesson,index)=>{const item=document.createElement('div');item.className='saved-item';const text=document.createElement('div');const label=document.createElement('div');label.className='eyebrow';label.textContent='Project notes · session only';const p=document.createElement('p');p.textContent=lesson;text.append(label,p);const remove=document.createElement('button');remove.className='small';remove.textContent='Remove';remove.setAttribute('aria-label','Remove lesson '+(index+1));remove.onclick=()=>dispatch({type:'remove',index});item.append(text,remove);$('lesson-list').append(item);});
+ $('notice').textContent=state.notice;$('copy-fallback').hidden=true;
+ $('state').replaceChildren();const fields={'Input mode':state.mode,'Accepted revisions':state.history.length,'Proposed draft':state.proposal?'Waiting for approval':'None','Pending lesson':state.pending?'Not saved':'None','Confirmed lessons':state.lessons.length,'Storage':'Memory only; reload clears everything'};for(const [key,value] of Object.entries(fields)){const cell=document.createElement('div');cell.textContent=key;const v=document.createElement('span');v.textContent=value;cell.append(v);$('state').append(cell);}
+}
+document.querySelectorAll('[data-scenario]').forEach(b=>b.onclick=()=>{$('lesson-text').value=lessonDefault;dispatch({type:'scenario',name:b.dataset.scenario});});
+['dictate','discuss'].forEach(mode=>$(mode).onclick=()=>dispatch({type:'mode',mode}));
+['sample','accept','discard','undo','repair','mishear','clarify','dismiss','read'].forEach(type=>$(type).onclick=()=>dispatch({type}));
+ $('offer').onclick=()=>{$('lesson-text').value=lessonDefault;dispatch({type:'offer'});};
+ $('say-yes').onclick=()=>dispatch({type:'spoken',misheard:false});$('say-no').onclick=()=>dispatch({type:'spoken',misheard:true});
+ $('save').onclick=()=>dispatch({type:'save',text:$('lesson-text').value});$('lesson-text').oninput=()=>{$('save').disabled=!$('lesson-text').value.trim();};
+ $('next-note').onclick=()=>dispatch({type:'next'});
+ $('manual-propose').onclick=()=>dispatch({type:'manual',text:$('manual').value});
+ $('copy').onclick=async()=>{const text=state.draft;try{await navigator.clipboard.writeText(text);dispatch({type:'notice',text:'Accepted draft copied. Unaccepted wording and lessons were not included.'});}catch{$('copy-fallback').hidden=false;$('copy-text').value=text;$('copy-text').focus();$('copy-text').select();}};
+ $('reset').onclick=()=>{state=initial();$('manual').value='';$('copy-text').value='';$('lesson-text').value=lessonDefault;$('save').disabled=false;render();};
+ render();
+</script>
+</body>
+</html>
